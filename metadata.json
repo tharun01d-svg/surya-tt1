@@ -1,0 +1,6 @@
+{
+  "name": "Surya Tattoo Studio",
+  "description": "An award-winning, premium storytelling custom tattoo studio app for Surya Tattoo (Tattoo Daddy), celebrated for elite craftsmanship, sterile hygiene, and bespoke body artwork.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
