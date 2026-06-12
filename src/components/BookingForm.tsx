@@ -1,20 +1,43 @@
-import { useState, FormEvent } from 'react';
+import { useState, FormEvent, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { BookOpen, Check, ShieldCheck, Mail, Calendar, Coins, User, Phone, Edit, ArrowRight, Printer, Sparkles, ExternalLink } from 'lucide-react';
-import { BookingRequest } from '../types';
+import { BookingRequest, PortfolioItem } from '../types';
 
 interface BookingFormProps {
   onNewBooking: (booking: BookingRequest) => void;
+  selectedDesign?: PortfolioItem | null;
 }
 
-export default function BookingForm({ onNewBooking }: BookingFormProps) {
+export default function BookingForm({ onNewBooking, selectedDesign }: BookingFormProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [idea, setIdea] = useState('');
   const [placement, setPlacement] = useState('');
-  const [budget, setBudget] = useState('');
+  const budget = 'Consultation Required';
   const [preferredDate, setPreferredDate] = useState('');
+
+  // Auto-fill logic when a design is selected
+  useEffect(() => {
+    if (selectedDesign) {
+      setIdea(`I would love to book a private session for a custom design inspired by the masterpiece: "${selectedDesign.title}" (Style: ${selectedDesign.category}, Reference ID: ${selectedDesign.id}).`);
+      
+      const sizeLower = selectedDesign.size.toLowerCase();
+      if (sizeLower.includes('sleeve')) {
+        setPlacement('Full Sleeve');
+      } else if (sizeLower.includes('forearm') || sizeLower.includes('wrist') || sizeLower.includes('arm')) {
+        setPlacement('Forearm / Arm');
+      } else if (sizeLower.includes('chest') || sizeLower.includes('rib')) {
+        setPlacement('Chest / Ribs');
+      } else if (sizeLower.includes('shoulder') || sizeLower.includes('back')) {
+        setPlacement('Shoulder / Back');
+      } else if (sizeLower.includes('thigh') || sizeLower.includes('calf') || sizeLower.includes('leg')) {
+        setPlacement('Thigh / Calf');
+      } else {
+        setPlacement('Custom Placement');
+      }
+    }
+  }, [selectedDesign]);
 
   // State to manage successful receipt letters
   const [createdBooking, setCreatedBooking] = useState<BookingRequest | null>(null);
@@ -29,16 +52,9 @@ export default function BookingForm({ onNewBooking }: BookingFormProps) {
     'Custom Placement',
   ];
 
-  const budgetOptions = [
-    '$250 - $500 (Small design)',
-    '$500 - $1,200 (Medium placement)',
-    '$1,200 - $3,000 (Detailed half-sleeve)',
-    '$3,000+ (Full back/sleeve masterpieces)',
-  ];
-
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!name || !email || !idea || !placement || !budget || !preferredDate) return;
+    if (!name || !email || !placement || !preferredDate) return;
 
     setIsSubmitting(true);
 
@@ -49,7 +65,7 @@ export default function BookingForm({ onNewBooking }: BookingFormProps) {
         name,
         phone,
         email,
-        idea,
+        idea: idea || "Custom session requested.",
         placement,
         budget,
         preferredDate,
@@ -81,7 +97,6 @@ export default function BookingForm({ onNewBooking }: BookingFormProps) {
       setEmail('');
       setIdea('');
       setPlacement('');
-      setBudget('');
       setPreferredDate('');
     }, 1500);
   };
@@ -155,6 +170,36 @@ export default function BookingForm({ onNewBooking }: BookingFormProps) {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
+                
+                {/* Connected Portfolio Item display */}
+                <AnimatePresence>
+                  {selectedDesign && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0, y: -10 }}
+                      animate={{ opacity: 1, height: 'auto', y: 0 }}
+                      exit={{ opacity: 0, height: 0, y: -10 }}
+                      className="mb-6 p-4 border border-studio-gold/30 bg-studio-gold/[0.04] flex items-center justify-between gap-4 rounded-sm overflow-hidden"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="w-12 h-12 border border-studio-gold/20 overflow-hidden rounded-sm flex-shrink-0 bg-zinc-950">
+                          <img 
+                            src={selectedDesign.image} 
+                            alt={selectedDesign.title} 
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover" 
+                          />
+                        </div>
+                        <div className="text-left">
+                          <p className="text-[9px] uppercase tracking-[0.2em] font-mono text-studio-gold">CONNECTED ARTWORK • 予約</p>
+                          <h4 className="text-xs uppercase font-bold text-studio-white tracking-widest">{selectedDesign.title}</h4>
+                        </div>
+                      </div>
+                      <span className="text-[9px] font-mono border border-studio-gold/20 px-2.5 py-1 text-zinc-300 bg-zinc-950 uppercase rounded-sm flex-shrink-0">
+                        {selectedDesign.category}
+                      </span>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
                 
                 {/* Field Row 1: Name and Phone */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -252,46 +297,6 @@ export default function BookingForm({ onNewBooking }: BookingFormProps) {
                   </div>
                 </div>
 
-                {/* Field Row 4: Budget Range */}
-                <div className="space-y-2">
-                  <label className="block text-[10px] uppercase tracking-widest text-[#737373] font-mono font-bold">
-                    Aesthetic Budget Range *
-                  </label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {budgetOptions.map((opt) => (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setBudget(opt)}
-                        className={`py-3 px-4 border text-[10px] uppercase font-mono tracking-wider text-left transition-all duration-300 outline-none ${
-                          budget === opt
-                            ? 'border-studio-gold text-studio-gold bg-studio-gold/5'
-                            : 'border-studio-gold/10 text-zinc-400 hover:border-studio-gold/40'
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Field Row 5: Creative Idea description */}
-                <div className="space-y-2">
-                  <label className="block text-[10px] uppercase tracking-widest text-[#737373] font-mono font-bold">
-                    Artistic Idea & Symbolism Notes *
-                  </label>
-                  <div className="relative">
-                    <Edit className="absolute left-4 top-4 w-4 h-4 text-[#525252]" />
-                    <textarea
-                      required
-                      value={idea}
-                      onChange={(e) => setIdea(e.target.value)}
-                      rows={4}
-                      placeholder="Please describe your visual concept, symbolism notes, desired layout styles (e.g., micro-realism portrait, geometric elements) and any referenced paintings."
-                      className="w-full bg-studio-black border border-studio-gold/10 focus:border-studio-gold pl-12 pr-4 py-3.5 text-xs text-studio-white placeholder-zinc-700 outline-none transition-all duration-300 rounded-sm resize-none"
-                    />
-                  </div>
-                </div>
 
                 {/* Submission CTA Button */}
                 <div className="pt-4">
@@ -378,10 +383,6 @@ export default function BookingForm({ onNewBooking }: BookingFormProps) {
                   <div className="flex justify-between border-b border-zinc-900 pb-2 text-[10px] font-mono tracking-wider">
                     <span className="text-zinc-500 uppercase">Placement Targets</span>
                     <span className="text-studio-white">{createdBooking.placement}</span>
-                  </div>
-                  <div className="flex justify-between border-b border-zinc-900 pb-2 text-[10px] font-mono tracking-wider">
-                    <span className="text-zinc-500 uppercase">Visual Scope Budget</span>
-                    <span className="text-studio-gold">{createdBooking.budget}</span>
                   </div>
                   <div className="flex justify-between border-b border-zinc-900 pb-2 text-[10px] font-mono tracking-wider">
                     <span className="text-zinc-500 uppercase">Preferred Date</span>

@@ -133,8 +133,8 @@ export default function RegistryDrawer({
                           <span className="text-zinc-300 select-all">{b.phone}</span>
                         </div>
                         <div>
-                          <span className="text-zinc-600 block text-[9px] uppercase">Placement / Budget</span>
-                          <span className="text-studio-gold">{b.placement} ({b.budget.split(' ')[0]})</span>
+                          <span className="text-zinc-600 block text-[9px] uppercase">Placement Target</span>
+                          <span className="text-studio-gold">{b.placement}</span>
                         </div>
                       </div>
 

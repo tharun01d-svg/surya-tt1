@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { ShieldCheck, Sparkles, HeartHandshake, Compass } from 'lucide-react';
 import { IMAGES } from '../data';
+import OptimizedImage from './OptimizedImage';
 
 export default function About() {
   const values = [
@@ -36,10 +37,10 @@ export default function About() {
             <div className="absolute top-[-10px] left-[-10px] w-12 h-12 border-t-2 border-l-2 border-studio-gold/60" />
 
             <div className="relative overflow-hidden border border-studio-gold/15 bg-zinc-950 aspect-[3/4]">
-              <img
+              <OptimizedImage
                 src={IMAGES.portrait}
                 alt="Lead Artist Surya — Tattoo Daddy"
-                referrerPolicy="no-referrer"
+                maxWidth={600}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-103 grayscale-[5%] contrast-110"
               />
               {/* Matte black soft shadows cover */}

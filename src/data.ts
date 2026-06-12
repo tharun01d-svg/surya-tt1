@@ -15,7 +15,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     id: 'p1',
     title: 'The Divine Realism',
     category: 'Realism',
-    image: '/src/assets/images/regenerated_image_1781269727741.png',
+    image: '/src/assets/images/https:/ais-dev-2utfqvbozb4revdyxuqg3b-67717843859.asia-southeast1.run.app/e6a3d212-f73e-4e8d-8684-67ace020cab1/regenerated_image_1781281536012.png',
     client: 'Alexander V.',
     artist: 'Surya',
     size: 'Full Sleeve',
@@ -35,7 +35,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     id: 'p3',
     title: 'Nostalgic Shadow Portrait',
     category: 'Black & Grey',
-    image: '/src/assets/images/regenerated_image_1781269736869.png',
+    image: '/src/assets/images/https:/ais-dev-2utfqvbozb4revdyxuqg3b-67717843859.asia-southeast1.run.app/a85b28d0-8119-41c8-8d26-2c5ec9ac88aa/regenerated_image_1781281540471.png',
     client: 'Christian M.',
     artist: 'Surya',
     size: 'Chest Piece',
@@ -179,29 +179,29 @@ export const FEATURE_CARDS: FeatureCard[] = [
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't1',
-    clientName: 'Victoria Sterling',
-    tattooCategory: 'Fine Line Botanical',
-    quote: 'Surya Tattoo is a absolute sanctuary. Surya and his team did my entire sleeve, and the experience was reminiscent of an elite high-end luxury resort. Quiet machines, beautiful storytelling art, and flawless healing.',
+    clientName: 'Delaap Daleep',
+    tattooCategory: 'Custom Art by Sudeep',
+    quote: 'My tattoo was done by Sudeep—an incredibly talented artist. The entire process took a 3:hours and Sudeep, along with the team at the Tumkur studio, made me feel completely at home. They were really nice, even ordering food for me, and we had dinner together as a team. It was an incredible experience, and the end result was absolutely superb!',
     rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop',
     tattooImage: IMAGES.fineLine
   },
   {
     id: 't2',
-    clientName: 'Garrison Finch',
-    tattooCategory: 'Classical Realism',
-    quote: 'Absolute masters of the craft. Surya took my personal abstract memories and crafted an award-winning storytelling masterpiece on my skin. The booking clarity, clinical sterile standards, and precision of Tattoo Daddy are unmatched.',
+    clientName: 'Thilak K',
+    tattooCategory: 'Lion Cover Up Piece',
+    quote: 'Best experience i got cover up my old lion tattoo surya brother helped me to selection the design awesome cover up thank u so much for the great full tattoo',
     rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop',
+    avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=150&auto=format&fit=crop',
     tattooImage: IMAGES.realism
   },
   {
     id: 't3',
-    clientName: 'Katarina Dubois',
-    tattooCategory: 'Micro-Fine Geometry',
-    quote: 'The level of artistry and professionalism at Surya Tattoo (Tattoo Daddy) is extraordinary. No loud distractions, no typical tattoo studio clutter. Just pure artistic devotion, clean custom craft, and world-class hospitality.',
+    clientName: 'Nagaraj saradhole Naik',
+    tattooCategory: 'Bespoke Custom Sleeve',
+    quote: 'Incredible Tattoo Experience at Surya Tattoos! I recently got a tattoo at surya Tattoos tumkur and the experience was absolutely amazing! His attention to detail, precision, and artistic skills are top-notch. He took the time to understand my vision and brought it to life with perfection. The studio has a great atmosphere—clean, professional, and welcoming. Surya made sure I was comfortable throughout the process, and the final result exceeded my expectations! If you\'re looking for a skilled tattoo artist who truly cares about his craft, I highly recommend Surya Tattoos. Can’t wait for my next piece!',
     rating: 5,
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop',
+    avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=150&auto=format&fit=crop',
     tattooImage: IMAGES.hero
   }
 ];

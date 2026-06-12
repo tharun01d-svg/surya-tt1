@@ -3,8 +3,13 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Layers, Clock, Ruler, Eye, User } from 'lucide-react';
 import { PORTFOLIO_ITEMS } from '../data';
 import { PortfolioItem } from '../types';
+import OptimizedImage from './OptimizedImage';
 
-export default function Portfolio() {
+interface PortfolioProps {
+  onSelectItem?: (item: PortfolioItem) => void;
+}
+
+export default function Portfolio({ onSelectItem }: PortfolioProps) {
   const categories: ('All' | PortfolioItem['category'])[] = [
     'All',
     'Black & Grey',
@@ -82,14 +87,15 @@ export default function Portfolio() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.6 }}
-                className="relative group bg-studio-black overflow-hidden border border-studio-gold/10 aspect-square flex flex-col justify-end"
+                className="relative group bg-studio-black overflow-hidden border border-studio-gold/10 aspect-square flex flex-col justify-end cursor-pointer"
+                onClick={() => onSelectItem && onSelectItem(item)}
               >
                 {/* Image core layer */}
                 <div className="absolute inset-0 z-0 overflow-hidden">
-                  <img
+                  <OptimizedImage
                     src={item.image}
                     alt={item.title}
-                    referrerPolicy="no-referrer"
+                    maxWidth={800}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out scale-100 group-hover:scale-105 filter group-hover:brightness-[40%] brightness-[85%] grayscale-[10%]"
                   />
                 </div>
@@ -141,7 +147,7 @@ export default function Portfolio() {
 
                     {/* View Blueprint text link */}
                     <p className="text-[9px] uppercase tracking-[0.2em] text-studio-gold mt-4 font-bold flex items-center gap-1.5 hover:text-studio-white transition-colors duration-300">
-                      ENQUIRE FOR THIS BLUEPRINT • 予約
+                      BOOK APPOINTMENT LIKE THIS DESIGN • 予約
                     </p>
                   </div>
 

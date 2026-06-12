@@ -1,17 +1,19 @@
 import { motion } from 'motion/react';
 import { Compass, BookOpen, ArrowRight } from 'lucide-react';
 import { IMAGES } from '../data';
+import OptimizedImage from './OptimizedImage';
 
 export default function Hero() {
   return (
     <section id="hero" className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-studio-black">
       {/* Cinematic Portrait Asset Background */}
       <div className="absolute inset-0 z-0">
-        <img
+        <OptimizedImage
           src={IMAGES.hero}
           alt="Luxury Tattoo Artist Craft"
+          priority={true}
+          maxWidth={1920}
           className="w-full h-full object-cover scale-105 filter brightness-50 contrast-115 grayscale-[15%]"
-          referrerPolicy="no-referrer"
         />
         {/* Soft blackout overlay gradient with deep black to retain color palette constraints */}
         <div className="absolute inset-0 bg-gradient-to-t from-studio-black via-studio-black/60 to-studio-black/50" />

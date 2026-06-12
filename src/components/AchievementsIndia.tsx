@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Trophy, Sparkles } from 'lucide-react';
+import OptimizedImage from './OptimizedImage';
 
 const ACHIEVEMENTS = [
   {
@@ -82,10 +83,10 @@ export default function AchievementsIndia() {
             >
               {/* Photo Display Frame */}
               <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-zinc-900/90 bg-zinc-900/50">
-                <img 
+                <OptimizedImage 
                   src={ach.image} 
                   alt={ach.title}
-                  referrerPolicy="no-referrer"
+                  maxWidth={800}
                   className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-all duration-700 ease-out brightness-90 group-hover:brightness-100"
                 />
                 {/* Micro overlay gradient detail */}

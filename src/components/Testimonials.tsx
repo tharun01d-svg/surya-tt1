@@ -45,73 +45,33 @@ export default function Testimonials() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.5, ease: 'easeOut' }}
-                className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center"
+                className="flex flex-col items-center text-center max-w-3xl mx-auto space-y-8"
               >
-                
-                {/* Left side: Client profile & micro-circle of what tattoo was done */}
-                <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left space-y-4">
-                  {/* Photo composition */}
-                  <div className="relative">
-                    {/* Ring aura */}
-                    <div className="absolute inset-x-[-4px] inset-y-[-4px] border border-studio-gold/25 rounded-full" />
-                    
-                    <img
-                      src={current.avatar}
-                      alt={current.clientName}
-                      referrerPolicy="no-referrer"
-                      className="w-20 h-20 rounded-full object-cover border border-studio-gold shadow-md"
-                    />
-                  </div>
-
-                  <div>
-                    <h4 className="font-display text-sm tracking-wider uppercase text-studio-white">
-                      {current.clientName}
-                    </h4>
-                    <p className="font-mono text-[9px] text-studio-gold tracking-widest uppercase mt-0.5 font-bold">
-                      {current.tattooCategory}
-                    </p>
-                  </div>
-
-                  {/* Rating Stars */}
-                  <div className="flex gap-1">
-                    {[...Array(current.rating)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-studio-gold text-studio-gold stroke-[1]" />
-                    ))}
-                  </div>
+                {/* Rating Stars at the top */}
+                <div className="flex gap-1.5 justify-center">
+                  {[...Array(current.rating)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-studio-gold text-studio-gold stroke-[1]" />
+                  ))}
                 </div>
 
-                {/* Center: Quote */}
-                <div className="md:col-span-5 space-y-4 text-center md:text-left">
-                  <p className="text-base sm:text-lg md:text-xl text-[#F5F5F5] font-serif leading-relaxed italic tracking-wide">
-                    "{current.quote}"
+                {/* Review Quote text */}
+                <p className="text-lg sm:text-xl md:text-2xl text-[#F5F5F5] font-serif leading-relaxed italic tracking-wide">
+                  "{current.quote}"
+                </p>
+
+                {/* Client Metadata block */}
+                <div className="pt-2">
+                  <h4 className="font-display text-sm tracking-wider uppercase text-studio-white font-bold">
+                    {current.clientName}
+                  </h4>
+                  <p className="font-mono text-[9px] text-studio-gold tracking-widest uppercase mt-1 font-bold">
+                    {current.tattooCategory}
                   </p>
                 </div>
-
-                {/* Right side: Tattoo Artwork Thumbnail */}
-                <div className="md:col-span-3 flex justify-center">
-                  <div className="group/test-item relative aspect-square w-32 md:w-full max-w-[160px] overflow-hidden border border-studio-gold/15 hover:border-studio-gold/50 transition-colors duration-500 bg-zinc-950">
-                    <img
-                      src={current.tattooImage}
-                      alt="Finished Design"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover filter brightness-90 saturate-[90%] transition-transform duration-500 group-hover/test-item:scale-105"
-                    />
-                    {/* Overlay text on hover */}
-                    <div className="absolute inset-0 bg-studio-black/80 flex flex-col items-center justify-center opacity-0 group-hover/test-item:opacity-100 transition-opacity duration-300 pointer-events-none p-2">
-                      <p className="font-mono text-[8px] text-studio-gold tracking-widest text-center font-bold">
-                        REVIEWED BLUEPRINT
-                      </p>
-                      <p className="text-[10px] text-white font-serif mt-1 font-semibold">
-                        View Artwork
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
               </motion.div>
             </AnimatePresence>
 

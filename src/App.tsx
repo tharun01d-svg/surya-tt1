@@ -14,7 +14,7 @@ import BookingForm from './components/BookingForm';
 import Footer from './components/Footer';
 import RegistryDrawer from './components/RegistryDrawer';
 import FloatingContacts from './components/FloatingContacts';
-import { BookingRequest } from './types';
+import { BookingRequest, PortfolioItem } from './types';
 
 // Pre-seeded high-end custom dummy bookings to populate initial view
 const INITIAL_DEMO_BOOKINGS: BookingRequest[] = [
@@ -47,6 +47,16 @@ const INITIAL_DEMO_BOOKINGS: BookingRequest[] = [
 export default function App() {
   const [bookings, setBookings] = useState<BookingRequest[]>([]);
   const [isRegistryOpen, setIsRegistryOpen] = useState(false);
+  const [selectedDesign, setSelectedDesign] = useState<PortfolioItem | null>(null);
+
+  const handleSelectDesign = (item: PortfolioItem) => {
+    setSelectedDesign(item);
+    
+    // Smooth scroll down to `#book` registry section
+    setTimeout(() => {
+      document.getElementById('book')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  };
 
   // Load from localStorage or initial pre-seed
   useEffect(() => {
@@ -102,7 +112,7 @@ export default function App() {
         <AchievementsIndia />
 
         {/* Section 04: Curated artwork gallery portfolio */}
-        <Portfolio />
+        <Portfolio onSelectItem={handleSelectDesign} />
 
         {/* Section 05: Minimal timeline process roadmap */}
         <Process />
@@ -117,7 +127,7 @@ export default function App() {
         <StudioMap />
 
         {/* Section 10: High-fidelity booking form */}
-        <BookingForm onNewBooking={handleNewBooking} />
+        <BookingForm onNewBooking={handleNewBooking} selectedDesign={selectedDesign} />
       </main>
 
       {/* Section 11: Coordinates minimal luxury footer */}
