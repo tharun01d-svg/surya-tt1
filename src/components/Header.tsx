@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Shield, Award, Compass, Eye, MapPin, Navigation } from 'lucide-react';
+import { Menu, X, Shield, Award, Compass, Eye, MapPin, Navigation, Phone } from 'lucide-react';
 
 interface HeaderProps {
   onOpenRegistry: () => void;
@@ -43,11 +43,17 @@ export default function Header({ onOpenRegistry, registryCount }: HeaderProps) {
             href="#"
             className="flex flex-col tracking-[0.25em] font-display text-lg md:text-xl font-bold group leading-none"
           >
-            <span className="text-studio-white group-hover:text-studio-gold transition-colors duration-300">
+            <span 
+              className="text-studio-white group-hover:text-studio-gold transition-colors duration-300"
+              style={{ fontSize: '55px' }}
+            >
               SURYA
             </span>
-            <span className="text-[0.45rem] text-studio-gold tracking-[0.48em] font-mono mt-1 font-medium">
-              TATTOO DADDY
+            <span 
+              className="text-[0.45rem] text-studio-gold tracking-[0.48em] font-mono mt-1 font-medium"
+              style={{ fontSize: '20px' }}
+            >
+              TATTOOS
             </span>
           </a>
 
@@ -102,6 +108,15 @@ export default function Header({ onOpenRegistry, registryCount }: HeaderProps) {
                 </span>
               )}
             </button>
+
+            <a
+              href="tel:+918971707788"
+              className="px-4 py-2.5 bg-transparent border border-studio-gold/40 text-studio-gold text-[10px] uppercase tracking-widest font-mono font-medium hover:bg-studio-gold hover:text-studio-black transition-all duration-500 flex items-center gap-1.5"
+              title="Call studio directly"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              <span>Call: 8971707788</span>
+            </a>
 
             <a
               href="#book"

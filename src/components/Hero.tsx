@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Compass, BookOpen, ArrowRight } from 'lucide-react';
+import { Compass, BookOpen, ArrowRight, Phone } from 'lucide-react';
 import { IMAGES } from '../data';
 import OptimizedImage from './OptimizedImage';
 
@@ -79,6 +79,14 @@ export default function Hero() {
               className="w-full sm:w-auto px-8 py-4 border border-studio-white hover:border-studio-gold text-studio-white hover:text-studio-gold uppercase tracking-widest font-mono text-xs font-bold bg-studio-black/25 backdrop-blur-sm transition-all duration-500 flex items-center justify-center gap-2"
             >
               View Portfolio
+            </a>
+
+            <a
+              href="tel:+918971707788"
+              className="w-full sm:w-auto px-8 py-4 border border-studio-gold/60 hover:bg-studio-gold hover:text-studio-black text-studio-gold uppercase tracking-widest font-mono text-xs font-bold bg-[#eab308]/5 backdrop-blur-sm transition-all duration-500 flex items-center justify-center gap-2"
+            >
+              <Phone className="w-3.5 h-3.5 shrink-0" />
+              Call Studio: 8971707788
             </a>
           </motion.div>
         </div>

@@ -20,7 +20,7 @@ export default function Footer({ onOpenRegistry }: FooterProps) {
             <a href="#" className="flex flex-col tracking-[0.25em] font-display text-2xl font-bold leading-none">
               <span className="text-studio-white">SURYA</span>
               <span className="text-[0.5rem] text-studio-gold tracking-[0.52em] font-mono mt-1 font-medium">
-                TATTOO DADDY
+                TATTOOS
               </span>
             </a>
             <p className="text-xs text-zinc-500 font-serif leading-relaxed tracking-wide max-w-sm">
@@ -48,18 +48,6 @@ export default function Footer({ onOpenRegistry }: FooterProps) {
             </h4>
             <div className="space-y-4">
               <div className="space-y-1">
-                <span className="text-[9px] font-mono text-studio-gold uppercase tracking-wider block">BENGALURU HEADQUARTERS</span>
-                <div className="flex items-start gap-2.5 text-xs text-zinc-400">
-                  <MapPin className="w-3.5 h-3.5 text-studio-gold mt-0.5 shrink-0" />
-                  <span className="font-serif leading-relaxed text-[11px]">
-                    1890, 1st A Main Rd, Stage I,<br />
-                    Kengeri Satellite Town, Bengaluru, KA 560060<br />
-                    <span className="text-zinc-600 font-sans text-[10px]">(Near Railway Station Bus Stop)</span>
-                  </span>
-                </div>
-              </div>
-
-              <div className="space-y-1 pt-3 border-t border-zinc-900">
                 <span className="text-[9px] font-mono text-studio-gold uppercase tracking-wider block">TUMKUR BRANCH</span>
                 <div className="flex items-start gap-2.5 text-xs text-zinc-400">
                   <MapPin className="w-3.5 h-3.5 text-studio-gold mt-0.5 shrink-0" />
@@ -68,6 +56,16 @@ export default function Footer({ onOpenRegistry }: FooterProps) {
                     Tumkur, KA - 572101<br />
                     <span className="text-zinc-600 font-sans text-[10px]">(Opposite Madhura Bakery)</span>
                   </span>
+                </div>
+              </div>
+
+              <div className="space-y-1 pt-3 border-t border-zinc-900">
+                <span className="text-[9px] font-mono text-studio-gold uppercase tracking-wider block">CALL TO INQUIRE</span>
+                <div className="flex items-center gap-2.5 text-xs text-zinc-400">
+                  <Phone className="w-3.5 h-3.5 text-studio-gold shrink-0" />
+                  <a href="tel:+918971707788" className="font-mono hover:text-studio-gold transition-colors duration-300 text-[11px]">
+                    +91 8971707788
+                  </a>
                 </div>
               </div>
             </div>
@@ -130,7 +128,7 @@ export default function Footer({ onOpenRegistry }: FooterProps) {
 
         {/* Closing details bar */}
         <div className="pt-8 border-t border-studio-gold/10 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] font-mono text-[#525252]">
-          <p>© 2026 SURYA TATTOO CO. / TATTOO DADDY • ALL BLUEPRINTS REGISTERED & RESTRICTED.</p>
+          <p>© 2026 SURYA TATTOO CO. / TATTOOS • ALL BLUEPRINTS REGISTERED & RESTRICTED.</p>
           <div className="flex space-x-6">
             <span className="hover:text-studio-gold transition-colors duration-300 select-none cursor-pointer">HYGIENE MANIFESTO</span>
             <span>•</span>

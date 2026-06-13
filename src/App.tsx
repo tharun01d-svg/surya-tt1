@@ -9,6 +9,7 @@ import AchievementsIndia from './components/AchievementsIndia';
 import StudioMap from './components/StudioMap';
 import Process from './components/Process';
 import Testimonials from './components/Testimonials';
+import StudioGallery from './components/StudioGallery';
 import FAQ from './components/FAQ';
 import BookingForm from './components/BookingForm';
 import Footer from './components/Footer';
@@ -120,14 +121,17 @@ export default function App() {
         {/* Section 06: Client testimonials carousel */}
         <Testimonials />
 
-        {/* Section 09: Dynamic accordion FAQs */}
-        <FAQ />
+        {/* Section 07: Live-interactive studio experience gallery */}
+        <StudioGallery />
+
+        {/* Section 10: High-fidelity booking form */}
+        <BookingForm onNewBooking={handleNewBooking} selectedDesign={selectedDesign} />
 
         {/* Section 09.5: Studio Locations Interactive map */}
         <StudioMap />
 
-        {/* Section 10: High-fidelity booking form */}
-        <BookingForm onNewBooking={handleNewBooking} selectedDesign={selectedDesign} />
+        {/* Section 09: Dynamic accordion FAQs */}
+        <FAQ />
       </main>
 
       {/* Section 11: Coordinates minimal luxury footer */}

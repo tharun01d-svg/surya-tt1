@@ -15,7 +15,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     id: 'p1',
     title: 'The Divine Realism',
     category: 'Realism',
-    image: '/src/assets/images/https:/ais-dev-2utfqvbozb4revdyxuqg3b-67717843859.asia-southeast1.run.app/e6a3d212-f73e-4e8d-8684-67ace020cab1/regenerated_image_1781281536012.png',
+    image: '/src/assets/images/divine_realism_sleeve_1781284082377.jpg',
     client: 'Alexander V.',
     artist: 'Surya',
     size: 'Full Sleeve',
@@ -31,16 +31,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     size: 'Forearm Wrap',
     hours: 8,
   },
-  {
-    id: 'p3',
-    title: 'Nostalgic Shadow Portrait',
-    category: 'Black & Grey',
-    image: '/src/assets/images/https:/ais-dev-2utfqvbozb4revdyxuqg3b-67717843859.asia-southeast1.run.app/a85b28d0-8119-41c8-8d26-2c5ec9ac88aa/regenerated_image_1781281540471.png',
-    client: 'Christian M.',
-    artist: 'Surya',
-    size: 'Chest Piece',
-    hours: 16,
-  },
+
   {
     id: 'p4',
     title: 'The Storyteller Phoenix',
